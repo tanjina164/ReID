@@ -1,0 +1,14 @@
+PASS | launcher --dry_run: rc 0, no dir created
+PASS | launcher prints model class SCANetSamOnly and params ~26.1489 M
+PASS | launcher seed 5 refused (rc 2)
+PASS | launcher on finished seed refused (rc 2)
+PASS | launcher on running seed refused (rc 3)
+PASS | phase start on running seed refused: REFUSING: 2 running + 1 new > 2
+PASS | phase concurrency cap (2 running + 1 new) refused
+PASS | phase duplicate seeds refused
+PASS | phase seed 7 refused
+PASS | phase --dry_run: rc 0, RUNS dir not created: DRY RUN seed 0 -> GPU 0 | fresh resume_epoch=0 (nothing created) ; DRY RUN seed 1 -> GPU 1 | fresh resume_epoch=0 (nothing created)
+PASS | busy GPU 0 (8000 MiB) excluded, free = ['1']
+PASS | GPU claimed by running seed excluded, free = ['0']
+PASS | start with no free GPU refused: REFUSING: free GPUs [], need 1
+SUMMARY: ALL PASS (13/13) [fast part only, resume test NOT run]

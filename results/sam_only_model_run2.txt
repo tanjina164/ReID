@@ -1,0 +1,38 @@
+params excl. classifier: full 27.464286 M | sam_only 26.148958 M | diff 1.315328 M | W1 params 1315328
+PASS | W1 (CAM) parameter count = 1315328 (expected 263680 + 1051648 = 1315328)
+PASS | full - sam_only params == exactly the W1 params
+PASS | sam_only params excl. classifier = 26.148958 M
+PASS | no W1 key in sam_only state_dict (14 W1 keys in full)
+PASS | sam_only keys == full keys minus W1 keys
+PASS | IAT keys are only sa/g/SAM/W2
+PASS | no W1 attribute on IAT2/IAT3
+PASS | all 385 shared tensors bitwise equal to Full at init (mismatch [])
+OK   | NEG-CONTROL different seed gives different IAT2.g.weight : DETECTED
+OK   | NEG-CONTROL 1e-6 perturbation of one shared tensor : DETECTED
+PASS | sa/g/SAM/W2 each executed exactly once per IAT: {'IAT2.sa': 1, 'IAT2.g': 1, 'IAT2.SAM': 1, 'IAT2.W2': 1, 'IAT3.sa': 1, 'IAT3.g': 1, 'IAT3.SAM': 1, 'IAT3.W2': 1}
+PASS | IATSamOnly.forward source has no W1 / CAM softmax
+PASS | 6 outputs (got 6)
+PASS | y (4, 751) f (4, 2048)
+PASS | part maps IAT2 (4, 1, 32, 16) IAT3 (4, 1, 16, 8)
+PASS | mask loss > 0 (0.8055)
+PASS | total(alpha .5) - total(alpha 0) == 0.5 * mask loss
+PASS | alpha 0 -> total == xent + tri
+PASS | mask loss alone gives non-zero gradient to IAT2.sa and IAT3.sa
+PASS | CPU backward: all params get grad (None: [])
+PASS | c=512: sam_only IAT == full IAT at init (max diff out 0.00e+00, a 0.00e+00)
+OK   | NEG-CONTROL c=512: full IAT with active CAM differs from sam_only : DETECTED
+PASS | c=512: W2 branch is active once BN weight is non-zero (max diff 1.00e+00)
+OK   | NEG-CONTROL c=512: perturbing W2 conv changes output (max diff 2.00e+00) : DETECTED
+PASS | c=1024: sam_only IAT == full IAT at init (max diff out 0.00e+00, a 0.00e+00)
+OK   | NEG-CONTROL c=1024: full IAT with active CAM differs from sam_only : DETECTED
+PASS | c=1024: W2 branch is active once BN weight is non-zero (max diff 1.00e+00)
+OK   | NEG-CONTROL c=1024: perturbing W2 conv changes output (max diff 2.00e+00) : DETECTED
+PASS | strict save/load round-trip, all tensors equal
+OK   | NEG-CONTROL strict load of a sam_only state_dict into Full SCANet is refused : DETECTED
+OK   | NEG-CONTROL strict load of a Full state_dict into SCANetSamOnly is refused : DETECTED
+PASS | GPU forward/backward: all grads present and finite
+PASS | GPU outputs finite
+PASS | pretrained=True: 265 backbone tensors == torchvision key-set (265) and equal the file (only-in-file [], only-in-tv [], mismatch [])
+PASS | pretrained=True: all 385 shared tensors bitwise equal to Full (mismatch [])
+PASS | no new-layer key overwritten by the file
+TEST: ALL PASS

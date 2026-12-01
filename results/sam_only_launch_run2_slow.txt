@@ -1,0 +1,22 @@
+PASS | launcher --dry_run: rc 0, no dir created
+PASS | launcher prints model class SCANetSamOnly and params ~26.1489 M
+PASS | launcher seed 5 refused (rc 2)
+PASS | launcher on finished seed refused (rc 2)
+PASS | launcher on running seed refused (rc 3)
+PASS | phase start on running seed refused: REFUSING: 2 running + 1 new > 2
+PASS | phase concurrency cap (2 running + 1 new) refused
+PASS | phase duplicate seeds refused
+PASS | phase seed 7 refused
+PASS | phase --dry_run: rc 0, RUNS dir not created: DRY RUN seed 0 -> GPU 0 | fresh resume_epoch=0 (nothing created) ; DRY RUN seed 1 -> GPU 1 | fresh resume_epoch=0 (nothing created)
+PASS | busy GPU 0 (8000 MiB) excluded, free = ['1']
+PASS | GPU claimed by running seed excluded, free = ['0']
+PASS | start with no free GPU refused: REFUSING: free GPUs [], need 1
+/kaggle/working/ReID/scanet/run.py:94: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sch.step()                                   # authors' order: step at the START of the epoch
+EPOCH {"epoch": 1, "lr": 0.00035, "time_s": 824.8180077075958, "xent": 5.221623781565073, "tri": 0.35492891306812696, "mask": 0.6996503768740474, "acc": 0.16807432432432431, "n": 11840}
+EPOCH {"epoch": 2, "lr": 0.00035, "time_s": 115.46092581748962, "xent": 3.0004630797618144, "tri": 0.20200179476995725, "mask": 0.6240870720631367, "acc": 0.542652027027027, "n": 11840}
+EPOCH {"epoch": 2, "lr": 0.00035, "time_s": 112.14472198486328, "xent": 3.0004630797618144, "tri": 0.20200179476995725, "mask": 0.6240870720631367, "acc": 0.542652027027027, "n": 11840}
+PASS | fresh vs resume epoch-2 weights bitwise equal: 385/385 tensors
+PASS | epoch-2 train metrics equal: A={'xent': 3.0004630797618144, 'tri': 0.20200179476995725, 'mask': 0.6240870720631367, 'acc': 0.542652027027027} B={'xent': 3.0004630797618144, 'tri': 0.20200179476995725, 'mask': 0.6240870720631367, 'acc': 0.542652027027027}
+PASS | resume started from epoch 1
+SUMMARY: ALL PASS (16/16)
