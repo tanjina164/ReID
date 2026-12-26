@@ -1,0 +1,75 @@
+{
+ "torch": "2.11.0+cu128",
+ "gpu": "Tesla T4",
+ "precision": "FP32",
+ "resnet50_ls1_bnneck@256x128": {
+  "params_M": 23.512,
+  "GMACs": 4.07,
+  "uncounted_ops": {
+   "aten::max_pool2d": 1,
+   "aten::add_": 16
+  },
+  "bs1_ms_median": 5.63,
+  "bs1_peak_MB": 118.7,
+  "bs64_ms_median": 132.66,
+  "bs64_peak_MB": 530.3
+ },
+ "resnet50_ls1_bnneck@128x64": {
+  "params_M": 23.512,
+  "GMACs": 1.018,
+  "uncounted_ops": {
+   "aten::max_pool2d": 1,
+   "aten::add_": 16
+  },
+  "bs1_ms_median": 5.38,
+  "bs1_peak_MB": 93.5,
+  "bs64_ms_median": 37.63,
+  "bs64_peak_MB": 200.0
+ },
+ "full_scanet@256x128": {
+  "params_M": 27.464,
+  "GMACs": 4.886,
+  "uncounted_ops": {
+   "aten::max_pool2d": 1,
+   "aten::add_": 16,
+   "aten::softmax": 4,
+   "aten::add": 4,
+   "aten::mean": 4,
+   "aten::sigmoid": 2,
+   "aten::mul": 4,
+   "aten::eye": 2,
+   "aten::repeat": 2,
+   "aten::sub": 4,
+   "aten::abs": 2,
+   "aten::expand_as": 4,
+   "aten::avg_pool2d": 1
+  },
+  "bs1_ms_median": 8.33,
+  "bs1_peak_MB": 145.9,
+  "bs64_ms_median": 175.84,
+  "bs64_peak_MB": 906.6
+ },
+ "full_scanet@128x64": {
+  "params_M": 27.464,
+  "GMACs": 1.227,
+  "uncounted_ops": {
+   "aten::max_pool2d": 1,
+   "aten::add_": 16,
+   "aten::softmax": 4,
+   "aten::add": 4,
+   "aten::mean": 4,
+   "aten::sigmoid": 2,
+   "aten::mul": 4,
+   "aten::eye": 2,
+   "aten::repeat": 2,
+   "aten::sub": 4,
+   "aten::abs": 2,
+   "aten::expand_as": 4,
+   "aten::avg_pool2d": 1
+  },
+  "bs1_ms_median": 8.17,
+  "bs1_peak_MB": 122.9,
+  "bs64_ms_median": 55.28,
+  "bs64_peak_MB": 695.9
+ }
+}
